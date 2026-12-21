@@ -1,0 +1,21 @@
+=== (a) Round-robin: 4 requests (shows which backend port answered) ===
+{"message":"hello from backend","port":4001,"timestamp":"2026-12-21T11:45:21.062Z"}
+{"message":"hello from backend","port":4002,"timestamp":"2026-12-21T11:45:21.084Z"}
+{"message":"hello from backend","port":4001,"timestamp":"2026-12-21T11:45:21.099Z"}
+{"message":"hello from backend","port":4002,"timestamp":"2026-12-21T11:45:21.113Z"}
+
+=== (b) Rate limiting: 8 more rapid requests (bucket had 5, 4 used) ===
+request 1 -> HTTP 200
+request 2 -> HTTP 429
+request 3 -> HTTP 429
+request 4 -> HTTP 429
+request 5 -> HTTP 429
+request 6 -> HTTP 429
+request 7 -> HTTP 429
+request 8 -> HTTP 429
+
+=== (c) Wait 3 seconds, ~3 tokens refill ===
+after wait, request 1 -> HTTP 200
+after wait, request 2 -> HTTP 200
+after wait, request 3 -> HTTP 200
+after wait, request 4 -> HTTP 429
